@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study: a Python-based Filipino Sign Language recognition system that classifies hand gestures for alphabets, numbers and common phrases using hand landmark detection and machine learning.">
+  <title>FSL Language & Alphabet Detector Case Study | Jhon Kyle Araneta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cs-hero { padding-top: 80px; padding-bottom: 48px; }
+    .cs-hero h1 { font-size: clamp(44px, 7vw, 84px); margin-bottom: 14px; }
+    .cs-sub { max-width: 640px; font-size: 18px; color: var(--muted); line-height: 1.7; }
+    .cs-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 40px 0 0; padding: 24px 0; border-block: 1px solid var(--line); }
+    .cs-meta dt { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .cs-meta dd { margin: 0; font-size: 14px; color: var(--ink); font-weight: 600; line-height: 1.5; }
+
+    .cs-video { margin-top: 44px; }
+    .cs-video video { display: block; width: 100%; max-height: 640px; border-radius: 10px; background: #0b1220; border: 1px solid var(--line); }
+    .cs-video figcaption, .cs-fig figcaption { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+    .cs-section { padding-block: 80px; border-top: 1px solid var(--line); }
+    .cs-section h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.18; margin-bottom: 18px; }
+    .cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .cs-prose p { font-size: 15px; color: var(--muted); max-width: 640px; margin-bottom: 16px; }
+    .cs-prose h3 { font-size: 20px; margin: 0 0 10px; }
+
+    .cs-steps { list-style: none; counter-reset: step; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .cs-steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .cs-steps li::before { content: counter(step, decimal-leading-zero); font: 700 12px Manrope, sans-serif; color: var(--blue); padding-top: 5px; }
+    .cs-steps h3 { font-size: 18px; margin: 0 0 4px; }
+    .cs-steps p { font-size: 14px; color: var(--muted); margin: 0; max-width: 620px; }
+
+    .cs-fig { margin: 40px 0 0; }
+    .fig-open { display: block; width: 100%; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; }
+    .fig-open:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .fig-open img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; margin-inline: auto; }
+    .cs-fig.narrow { max-width: 460px; }
+
+    .cs-parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
+    .cs-parts li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .cs-parts strong { display: block; font: 700 15px Manrope, sans-serif; letter-spacing: -.03em; margin-bottom: 4px; }
+    .cs-parts span { font-size: 13px; color: var(--muted); }
+
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .cs-stack li { font-size: 12px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+    .cs-back { display: inline-flex; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .cs-back:hover { color: var(--blue); }
+    .cs-next { padding-block: 72px; border-top: 1px solid var(--line); text-align: left; }
+    .cs-next h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+
+    html[data-theme="dark"] .cs-parts li { background: #111a2e; border-color: #1e293b; }
+    html[data-theme="dark"] .cs-video video { border-color: #1e293b; }
+    html[data-theme="dark"] .cs-meta,
+    html[data-theme="dark"] .cs-section,
+    html[data-theme="dark"] .cs-next,
+    html[data-theme="dark"] .cs-steps,
+    html[data-theme="dark"] .cs-steps li,
+    html[data-theme="dark"] .cs-stack li,
+    html[data-theme="dark"] .fig-open { border-color: #1e293b; }
+    html[data-theme="dark"] .fig-open { background: #fff; } /* diagrams are drawn on white */
+
+    @media (max-width: 850px) { .cs-two { grid-template-columns: 1fr; gap: 28px; } .cs-meta { grid-template-columns: 1fr; gap: 18px; } }
+    @media (max-width: 650px) { .cs-hero { padding-top: 56px; } .cs-section { padding-block: 56px; } .cs-parts { grid-template-columns: 1fr; } .cs-steps li { grid-template-columns: 38px 1fr; gap: 10px; } .fig-open { padding: 12px; } }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="Jhon Kyle Araneta home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#certifications">Certifications</a><a href="index.html#contact" class="nav-cta">Contact me <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero container">
+      <a class="cs-back" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow" style="margin-top:40px">PERSONAL PROJECT · CASE STUDY</p>
+      <h1 style="font-size:clamp(38px,6vw,72px)">FSL Language &amp; Alphabet Detector</h1>
+      <p class="cs-sub">A Python system that recognizes Filipino Sign Language hand gestures for alphabets, numbers and common phrases.</p>
+
+      <dl class="cs-meta">
+        <div><dt>Type</dt><dd>Personal project, machine learning and computer vision</dd></div>
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Core techniques</dt><dd>Hand landmark detection, gesture classification</dd></div>
+      </dl>
+
+      <!-- Add a demo here when you have one. Put the file at assets/videos/fsl-demo.mp4 and paste:
+      <figure class="cs-video">
+        <video controls preload="metadata" playsinline><source src="assets/videos/fsl-demo.mp4" type="video/mp4"></video>
+        <figcaption>FSL Detector recognizing gestures in real time.</figcaption>
+      </figure>
+      -->
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-two">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">THE PROBLEM</p>
+          <h2>Sign language is hard to learn and hard to check.</h2>
+          <p>Filipino Sign Language covers fingerspelled letters, numbers and whole phrases, and some signs involve movement rather than a fixed hand shape. A useful recognizer has to handle all of those differently.</p>
+        </div>
+        <div class="cs-prose reveal">
+          <p class="eyebrow">THE SOLUTION</p>
+          <h2>One model for each kind of sign.</h2>
+          <p>The system detects the hand, then classifies the gesture. Instead of forcing one model to do everything, I built separate models for static alphabet signs, motion-based alphabet signs, numbers and phrases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">WHAT IT RECOGNIZES</p>
+          <h2>Four recognizers, each tuned to its gesture type.</h2>
+        </div>
+        <ul class="cs-parts reveal">
+          <li><strong>Static alphabet</strong><span>Letters signed with a fixed hand shape.</span></li>
+          <li><strong>Motion-based alphabet</strong><span>Letters that need movement to be told apart.</span></li>
+          <li><strong>Numbers</strong><span>Number gestures detected and classified.</span></li>
+          <li><strong>Common phrases</strong><span>Whole-phrase signs for everyday conversation.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-two">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">MY ROLE</p>
+          <h2>Built end to end.</h2>
+          <p>This was a personal project, so I handled the whole pipeline: hand landmark detection, the separate gesture models, and saving the trained models for reuse with Joblib.</p>
+          <!-- Add 2 to 4 specifics: how you collected data, how many samples per sign, accuracy you measured, one thing that was hard (for example telling similar letters apart), and what you would improve. Numbers make this section convincing. -->
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">TECH STACK</p>
+          <ul class="cs-stack">
+            <li>Python</li><li>Machine learning</li><li>Computer vision</li><li>Hand landmark detection</li><li>Joblib</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-next container">
+      <h2>Want to see how it works?</h2>
+      <div class="hero-actions">
+        <a class="button button-dark" href="https://github.com/KyleAraneta" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button button-light" href="signline.html">Read the SIGNLINE case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cert-viewer" id="fig-viewer" aria-label="Image preview">
+    <form method="dialog"><button class="cert-viewer-close" aria-label="Close preview">✕</button></form>
+    <img id="fig-viewer-img" src="" alt="">
+    <p id="fig-viewer-title"></p>
+  </dialog>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html#home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a><span>© <span id="year"></span> Jhon Kyle Araneta</span><a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top ↑</a></div></footer>
+
+  <script>
+    (function () {
+      var dlg = document.getElementById('fig-viewer');
+      var img = document.getElementById('fig-viewer-img');
+      var title = document.getElementById('fig-viewer-title');
+      if (!dlg || !dlg.showModal) return;
+      document.querySelectorAll('.fig-open').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.dataset.full;
+          img.alt = btn.dataset.title;
+          title.textContent = btn.dataset.title;
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
+</body>
+</html>
