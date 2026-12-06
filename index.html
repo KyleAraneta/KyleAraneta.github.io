@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Jhon Kyle Araneta, graduating Computer Engineering student focused on software development, embedded systems, and computer vision.">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Jhon Kyle Araneta | Computer Engineering Portfolio</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jhon Kyle Araneta | Computer Engineering Portfolio">
+  <meta property="og:description" content="Graduating Computer Engineering student focused on software, embedded systems, and machine learning.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317212b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EJK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Jhon Kyle Araneta home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact" class="nav-cta">Contact me <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section container" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> COMPUTER ENGINEERING · GRADUATING 2027</p>
+        <h1>Building practical technology for <span class="accent">real-world problems.</span></h1>
+        <p class="hero-lede">I'm Jhon Kyle Araneta, a graduating Computer Engineering student interested in software development, embedded systems, and machine learning.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          <a class="button button-light" href="assets/Jhon_Kyle_Araneta_Professional_Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-socials"><a href="https://github.com/KyleAraneta" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/jhon-kyle-araneta/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:aranetakyle04@gmail.com">Email ↗</a></div>
+      </div>
+      <aside class="hero-card hero-card--photo reveal" aria-label="Profile">
+        <div class="card-topline"><span>PROFILE / 01</span><span>CE · PH</span></div>
+        <img class="hero-photo" src="assets/images/headshot.jpg" alt="Portrait of Jhon Kyle Araneta" width="800" height="800" fetchpriority="high">
+        <div class="card-caption">
+          <p class="card-name">Jhon Kyle Araneta</p>
+          <p class="card-role">Computer Engineering · Software · Embedded · AI</p>
+        </div>
+        <div class="card-rule"></div>
+        <div class="card-bottom"><span>MANDAUE CITY, PHILIPPINES</span><span>2022 — 2027</span></div>
+      </aside>
+    </section>
+
+    <section class="section section-muted" id="about">
+      <div class="container split">
+        <div class="section-heading reveal"><p class="eyebrow">01 / ABOUT</p><h2>Curious by nature.<br><span class="muted-text">Engineer by training.</span></h2></div>
+        <div class="about-copy reveal">
+          <p>I'm a graduating Bachelor of Science in Computer Engineering student at the University of Cebu – Main Campus. I have a foundation in software development, embedded systems, computer hardware, and machine learning.</p>
+          <p>Through academic and personal projects, I've worked with Python, Java, C/C++, JavaScript, Arduino, ESP32, and React Native. I'm familiar with REST API development, database management, computer vision, PCB design, and microcontroller programming.</p>
+          <p>I enjoy building practical solutions, solving problems, and continuously expanding my technical skills.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/jhon-kyle-araneta/" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">02 / TOOLKIT</p><h2>Skills & technologies</h2><p class="section-intro">Tools and technologies listed in my academic and project experience.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><span class="skill-number">01</span><h3>Programming</h3><p>Python, Java, JavaScript, C, C++</p></article>
+        <article class="skill-card reveal"><span class="skill-number">02</span><h3>Web & mobile</h3><p>HTML, CSS, React Native (Expo), Node.js, Express.js, REST APIs</p></article>
+        <article class="skill-card reveal"><span class="skill-number">03</span><h3>Data & databases</h3><p>MySQL, SQLite, data management</p></article>
+        <article class="skill-card reveal"><span class="skill-number">04</span><h3>Embedded systems</h3><p>Arduino, ESP32, microcontroller programming, basic electronics</p></article>
+        <article class="skill-card reveal"><span class="skill-number">05</span><h3>Tools & design</h3><p>VS Code, Arduino IDE, Git, GitHub, Tinkercad, PCB layout & design</p></article>
+        <article class="skill-card reveal"><span class="skill-number">06</span><h3>Other strengths</h3><p>Problem solving, collaboration, technical documentation, adaptability</p></article>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="projects">
+      <div class="container">
+        <div class="section-heading reveal"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects I've worked on</h2><p class="section-intro">A selection of academic, capstone, and personal projects.</p></div>
+        <div class="project-list">
+          <article class="project-card featured reveal">
+            <div class="project-meta"><span>01 — CAPSTONE PROJECT</span><span>AI & EMBEDDED SYSTEMS</span></div>
+            <figure class="project-media" style="margin-top:25px">
+              <img src="assets/images/signline/hardware-and-app.webp" alt="SIGNLINE smart gloves with labeled components next to the companion mobile app" width="893" height="652" loading="lazy">
+            </figure>
+            <div class="project-content"><div><h3>SIGNLINE</h3><p class="project-subtitle">Enhanced Language Communication System with Glove Sensors for Real-Time Voice</p></div><p class="project-description">A wearable smart glove designed to translate sign language gestures into real-time speech using an ESP32, flex sensors, and an MPU6050 IMU sensor. A companion mobile application converts spoken language into readable text to support two-way communication between deaf and hearing individuals.</p></div>
+            <div class="project-footer"><span>ESP32 · C++ · React Native (Expo) · Node.js · Express.js · JavaScript · Python · REST API</span><span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="signline.html">Read case study ↗</a><span class="role-tag">MY ROLE: EMBEDDED SYSTEMS & MOBILE APP DEVELOPER</span></span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-meta"><span>02 — PERSONAL PROJECT</span><span>MACHINE LEARNING & COMPUTER VISION</span></div>
+            <div class="project-content"><div><h3>FSL Language & Alphabet Detector</h3></div><p class="project-description">A Python-based Filipino Sign Language recognition system that detects and classifies hand gestures for alphabets, numbers, and common phrases. Separate models were implemented for static alphabet recognition, motion-based alphabet recognition, number detection, and phrase recognition.</p></div>
+            <div class="project-footer"><span>Python · Machine Learning · Computer Vision · Hand Landmark Detection · Joblib · Git</span><a href="https://github.com/KyleAraneta" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-meta"><span>03 — SCHOOL PROJECT</span><span>DESKTOP APPLICATION</span></div>
+            <div class="project-content"><div><h3>Guest Management System</h3></div><p class="project-description">A desktop application created to replace paper-based visitor logbooks. It supports visitor registration, check-in/check-out transactions, active visitor monitoring, searchable records, visit duration, and visitor statistics.</p></div>
+            <div class="project-footer"><span>JavaScript · Node.js · Electron.js · SQLite · HTML · CSS</span><a href="https://github.com/KyleAraneta" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-meta"><span>04 — SCHOOL PROJECTS</span><span>EMBEDDED SYSTEMS</span></div>
+            <div class="project-content"><div><h3>Arduino Smoke Detector & Clap Switch</h3></div><p class="project-description">Developed an Arduino Uno smoke detection system using an MQ gas sensor to trigger a buzzer as an early fire warning. Also collaborated on a sound-activated switching system using a sound sensor to recognize clap patterns and control LEDs.</p></div>
+            <div class="project-footer"><span>Arduino Uno · MQ Gas Sensor · Sound Sensor · Buzzer · LEDs · C++</span><span class="role-tag">HARDWARE & MICROCONTROLLER PROJECTS</span></div>
+          </article>
+        </div>
+        <p class="projects-note">Project repository links currently point to my GitHub profile. Individual repository URLs can be added once confirmed.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="section-heading reveal"><p class="eyebrow">04 / EXPERIENCE & EDUCATION</p><h2>Where I've learned<br>and contributed.</h2></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-date">2025</div><div><h3>Intern — InstallersPH</h3><p>Assisted with CCTV, boom barrier, and Wi-Fi installations, troubleshooting, basic technical maintenance, and project documentation.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2022 — 2027</div><div><h3>BS Computer Engineering</h3><p>University of Cebu – Main Campus · Graduating</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2018</div><div><h3>Promotional Staff — JK CHUA</h3><p>Distributed informational flyers, promoted overseas employment opportunities, and assisted the public.</p></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">2020 — 2022</div><div><h3>Computer Parts Courier — Tech Shop</h3><p>Delivered computer hardware and related components, verified inventory, and ensured accurate delivery.</p></div></article>
+      </div>
+      <div class="achievement-strip reveal"><div><p class="eyebrow">ACHIEVEMENTS & COMPETITIONS</p><h3>University representation</h3></div><p>CPEYESTA MLBB Champion Tournament (2024, 2025, 2026) · CPE Regionals representative (2024, 2025, 2026), University of Cebu – Main Campus.</p></div>
+    </section>
+
+    <section class="section container certs" id="certifications">
+      <div class="section-heading reveal"><p class="eyebrow">05 / CERTIFICATIONS</p><h2>Trainings & seminars<br>I've attended.</h2><p class="section-intro">Certificates of participation from 2026 sessions on IoT, networking, and digital government services. Select a certificate to view it in full.</p></div>
+      <div class="cert-grid">
+        <article class="cert-card reveal">
+          <button class="cert-open" type="button" data-full="assets/images/certificates/iot-unlocked.jpg" data-title="IoT Unlocked: Build Smart Systems from Scratch">
+            <img src="assets/images/certificates/iot-unlocked.jpg" alt="Certificate of participation: IoT Unlocked, Build Smart Systems from Scratch" width="1400" height="990" loading="lazy">
+          </button>
+          <div class="cert-info"><p class="cert-date">March 25, 2026</p><h3>IoT Unlocked: Build Smart Systems from Scratch</h3><p>Ethel Programming Computer Programming Services</p></div>
+        </article>
+        <article class="cert-card reveal">
+          <button class="cert-open" type="button" data-full="assets/images/certificates/edge-computing-iot-security.jpg" data-title="Edge Computing and IoT Security">
+            <img src="assets/images/certificates/edge-computing-iot-security.jpg" alt="Certificate of participation: Edge Computing and IoT Security" width="1400" height="990" loading="lazy">
+          </button>
+          <div class="cert-info"><p class="cert-date">March 25, 2026</p><h3>Edge Computing and IoT Security</h3><p>Ethel Programming Computer Programming Services</p></div>
+        </article>
+        <article class="cert-card reveal">
+          <button class="cert-open" type="button" data-full="assets/images/certificates/virtual-machines-networking.jpg" data-title="Virtual Machines in Networking (Using VirtualBox)">
+            <img src="assets/images/certificates/virtual-machines-networking.jpg" alt="Certificate of participation: Virtual Machines in Networking using VirtualBox" width="1400" height="990" loading="lazy">
+          </button>
+          <div class="cert-info"><p class="cert-date">March 25, 2026</p><h3>Virtual Machines in Networking (Using VirtualBox)</h3><p>Ethel Programming Computer Programming Services</p></div>
+        </article>
+        <article class="cert-card reveal">
+          <button class="cert-open" type="button" data-full="assets/images/certificates/egovph-information-session.jpg" data-title="eGOVPH Information Session">
+            <img src="assets/images/certificates/egovph-information-session.jpg" alt="Certificate of participation: eGOVPH Information Session" width="1400" height="990" loading="lazy">
+          </button>
+          <div class="cert-info"><p class="cert-date">March 26, 2026</p><h3>eGOVPH Information Session</h3><p>Department of Information and Communications Technology, Region IV-A</p><a class="cert-verify" href="https://tinyurl.com/22z9gg8e" target="_blank" rel="noreferrer">Verify certificate ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="section-heading reveal"><p class="eyebrow">06 / GET IN TOUCH</p><h2>Have an opportunity<br>or project in mind?</h2><p class="section-intro">I'd be glad to connect and discuss how I can contribute.</p>
+          <div class="contact-details"><a href="mailto:aranetakyle04@gmail.com">aranetakyle04@gmail.com ↗</a><a href="tel:+639083821383">+63 908 382 1383</a><span>Mandaue City, Central Visayas, Philippines</span></div>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <label for="sender-name">Your name</label><input id="sender-name" name="name" autocomplete="name" required placeholder="Name">
+          <label for="sender-email">Your email</label><input id="sender-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          <label for="sender-message">Message</label><textarea id="sender-message" name="message" rows="5" required placeholder="Tell me a little about your message..."></textarea>
+          <button class="button button-dark" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note">This form opens your email app with your message prepared. It does not send or store messages on this website.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cert-viewer" id="cert-viewer" aria-label="Certificate preview">
+    <form method="dialog"><button class="cert-viewer-close" aria-label="Close preview">✕</button></form>
+    <img id="cert-viewer-img" src="" alt="">
+    <p id="cert-viewer-title"></p>
+  </dialog>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a><span>© <span id="year"></span> Jhon Kyle Araneta</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <script>
+    (function () {
+      var dlg = document.getElementById('cert-viewer');
+      var img = document.getElementById('cert-viewer-img');
+      var title = document.getElementById('cert-viewer-title');
+      if (!dlg || !dlg.showModal) return;
+      document.querySelectorAll('.cert-open').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.dataset.full;
+          img.alt = btn.dataset.title;
+          title.textContent = btn.dataset.title;
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
+</body>
+</html>

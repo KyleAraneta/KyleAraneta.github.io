@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SIGNLINE case study: a wearable smart glove with flex sensors, an MPU6050 and an ESP32 that turns Filipino Sign Language gestures into real-time speech, with a companion app for speech-to-text.">
+  <title>SIGNLINE Case Study | Jhon Kyle Araneta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cs-hero { padding-top: 80px; padding-bottom: 48px; }
+    .cs-hero h1 { font-size: clamp(44px, 7vw, 84px); margin-bottom: 14px; }
+    .cs-sub { max-width: 640px; font-size: 18px; color: var(--muted); line-height: 1.7; }
+    .cs-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 40px 0 0; padding: 24px 0; border-block: 1px solid var(--line); }
+    .cs-meta dt { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .cs-meta dd { margin: 0; font-size: 14px; color: var(--ink); font-weight: 600; line-height: 1.5; }
+
+    .cs-video { margin-top: 44px; }
+    .cs-video video { display: block; width: 100%; max-height: 640px; border-radius: 10px; background: #0b1220; border: 1px solid var(--line); }
+    .cs-video figcaption, .cs-fig figcaption { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+    .cs-section { padding-block: 80px; border-top: 1px solid var(--line); }
+    .cs-section h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.18; margin-bottom: 18px; }
+    .cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .cs-prose p { font-size: 15px; color: var(--muted); max-width: 640px; margin-bottom: 16px; }
+    .cs-prose h3 { font-size: 20px; margin: 0 0 10px; }
+
+    .cs-steps { list-style: none; counter-reset: step; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .cs-steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .cs-steps li::before { content: counter(step, decimal-leading-zero); font: 700 12px Manrope, sans-serif; color: var(--blue); padding-top: 5px; }
+    .cs-steps h3 { font-size: 18px; margin: 0 0 4px; }
+    .cs-steps p { font-size: 14px; color: var(--muted); margin: 0; max-width: 620px; }
+
+    .cs-fig { margin: 40px 0 0; }
+    .fig-open { display: block; width: 100%; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; }
+    .fig-open:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .fig-open img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; margin-inline: auto; }
+    .cs-fig.narrow { max-width: 460px; }
+
+    .cs-parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
+    .cs-parts li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .cs-parts strong { display: block; font: 700 15px Manrope, sans-serif; letter-spacing: -.03em; margin-bottom: 4px; }
+    .cs-parts span { font-size: 13px; color: var(--muted); }
+
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .cs-stack li { font-size: 12px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+    .cs-back { display: inline-flex; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .cs-back:hover { color: var(--blue); }
+    .cs-next { padding-block: 72px; border-top: 1px solid var(--line); text-align: left; }
+    .cs-next h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+
+    html[data-theme="dark"] .cs-parts li { background: #111a2e; border-color: #1e293b; }
+    html[data-theme="dark"] .cs-video video { border-color: #1e293b; }
+    html[data-theme="dark"] .cs-meta,
+    html[data-theme="dark"] .cs-section,
+    html[data-theme="dark"] .cs-next,
+    html[data-theme="dark"] .cs-steps,
+    html[data-theme="dark"] .cs-steps li,
+    html[data-theme="dark"] .cs-stack li,
+    html[data-theme="dark"] .fig-open { border-color: #1e293b; }
+    html[data-theme="dark"] .fig-open { background: #fff; } /* diagrams are drawn on white */
+
+    @media (max-width: 850px) { .cs-two { grid-template-columns: 1fr; gap: 28px; } .cs-meta { grid-template-columns: 1fr; gap: 18px; } }
+    @media (max-width: 650px) { .cs-hero { padding-top: 56px; } .cs-section { padding-block: 56px; } .cs-parts { grid-template-columns: 1fr; } .cs-steps li { grid-template-columns: 38px 1fr; gap: 10px; } .fig-open { padding: 12px; } }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="Jhon Kyle Araneta home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#certifications">Certifications</a><a href="index.html#contact" class="nav-cta">Contact me <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero container">
+      <a class="cs-back" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow" style="margin-top:40px">CAPSTONE PROJECT · CASE STUDY</p>
+      <h1>SIGNLINE</h1>
+      <p class="cs-sub">A wearable glove that turns Filipino Sign Language gestures into real-time speech, paired with a mobile app that turns spoken replies back into text.</p>
+
+      <dl class="cs-meta">
+        <div><dt>My role</dt><dd>Embedded systems &amp; mobile app developer</dd></div>
+        <div><dt>Type</dt><dd>Capstone project, Computer Engineering</dd></div>
+        <div><dt>Core hardware</dt><dd>ESP32, 5 flex sensors, MPU-6050 IMU</dd></div>
+      </dl>
+
+      <figure class="cs-video">
+        <!-- Put your video at assets/videos/signline-demo.mp4 -->
+        <video controls preload="metadata" playsinline>
+          <source src="assets/videos/signline-demo.mp4" type="video/mp4">
+          Your browser can’t play this video.
+        </video>
+        <figcaption>SIGNLINE demo: signing with the glove and the app’s live output.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-two">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">THE PROBLEM</p>
+          <h2>Communication breaks down without an interpreter.</h2>
+          <p>Deaf-mute individuals face communication barriers with hearing people who don’t know sign language, especially when no interpreter is present.</p>
+        </div>
+        <div class="cs-prose reveal">
+          <p class="eyebrow">THE SOLUTION</p>
+          <h2>A glove that signs out loud, and an app that listens.</h2>
+          <p>A wearable glove with flex sensors and an MPU-6050 captures Filipino Sign Language gestures. An ESP32 processes them, and a mobile app produces real-time text and voice output. Reverse speech-to-text lets the hearing person reply, so the conversation works in both directions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>Three steps from gesture to conversation.</h2>
+        </div>
+        <ol class="cs-steps reveal">
+          <li><div><h3>Connect</h3><p>The system initializes and shows a QR code. Scanning it takes the user straight into the mobile app.</p></div></li>
+          <li><div><h3>Sign to speech</h3><p>The wearer puts on the glove and performs a gesture. The glove’s data is processed, and once a gesture is detected the app speaks it aloud.</p></div></li>
+          <li><div><h3>Speech to text</h3><p>The hearing person taps the mic button. The app captures their speech and shows it as text for the signer to read.</p></div></li>
+        </ol>
+        <figure class="cs-fig reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/system-overview.webp" data-title="System overview: SIGNLINE gloves, WiFi, laptop and mobile app">
+            <img src="assets/images/signline/system-overview.webp" alt="System overview showing the SIGNLINE gloves connected over WiFi to a laptop and the mobile app" width="753" height="574" loading="lazy">
+          </button>
+          <figcaption>System overview: the gloves, a laptop and the mobile app communicate over WiFi. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">SYSTEM DESIGN</p>
+          <h2>Data flows through one wireless link.</h2>
+          <p>Sensor readings go from the glove to the ESP32, then over WiFi to the mobile app, which outputs text and audio. Speech from the microphone follows the other direction through speech recognition.</p>
+        </div>
+        <figure class="cs-fig reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/block-diagram.webp" data-title="Block diagram of SIGNLINE">
+            <img src="assets/images/signline/block-diagram.webp" alt="Block diagram: flex sensors and MPU 6050 feed the ESP32, which connects over WiFi to the mobile app that outputs text and audio. A microphone feeds speech recognition into the same link." width="709" height="263" loading="lazy">
+          </button>
+          <figcaption>Block diagram of SIGNLINE.</figcaption>
+        </figure>
+        <figure class="cs-fig reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/flow-connect-and-speech.webp" data-title="Flowcharts: connecting through a QR code, and speech to text">
+            <img src="assets/images/signline/flow-connect-and-speech.webp" alt="Two flowcharts: the QR code connection flow, and the speech-to-text flow in the mobile app" width="696" height="523" loading="lazy">
+          </button>
+          <figcaption>Left: connecting through the QR code. Right: capturing speech and displaying text.</figcaption>
+        </figure>
+        <figure class="cs-fig narrow reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/flow-sign-to-speech.webp" data-title="Flowchart: sign-to-speech">
+            <img src="assets/images/signline/flow-sign-to-speech.webp" alt="Flowchart: wear the glove and perform a gesture, detect and process it, and output speech once detected" width="406" height="385" loading="lazy">
+          </button>
+          <figcaption>Sign-to-speech: the loop repeats until a gesture is detected.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">HARDWARE</p>
+          <h2>Built to be worn, powered and recharged on the glove.</h2>
+          <p>Each of the five flex sensors is paired with a 10 kΩ resistor feeding the ESP32, and the MPU-6050 adds motion data. An 18650 battery on a charging shield powers everything, so the battery can be recharged without taking it out of the glove assembly.</p>
+        </div>
+        <figure class="cs-fig reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/schematic.webp" data-title="Schematic diagram of SIGNLINE">
+            <img src="assets/images/signline/schematic.webp" alt="Schematic: five flex sensors with 10 kilohm resistors and an MPU-6050 wired to an ESP32, powered by an 18650 battery shield through a rocker switch" width="620" height="579" loading="lazy">
+          </button>
+          <figcaption>Schematic diagram of SIGNLINE.</figcaption>
+        </figure>
+        <ul class="cs-parts reveal">
+          <li><strong>ESP32</strong><span>Reads the sensors and sends gesture data over WiFi.</span></li>
+          <li><strong>Flex sensors (×5)</strong><span>One per finger, each with a 10 kΩ resistor.</span></li>
+          <li><strong>MPU-6050</strong><span>Motion and orientation data for the hand.</span></li>
+          <li><strong>18650 + Battery Shield V3</strong><span>Rechargeable power with a rocker switch to turn it on and off.</span></li>
+        </ul>
+        <figure class="cs-fig reveal">
+          <button class="fig-open" type="button" data-full="assets/images/signline/hardware-and-app.webp" data-title="Assembled gloves and the SIGNLINE mobile app">
+            <img src="assets/images/signline/hardware-and-app.webp" alt="Two assembled SIGNLINE gloves with labeled components, next to the mobile app’s Transcribe screen" width="893" height="652" loading="lazy">
+          </button>
+          <figcaption>The assembled gloves with labeled parts, and the app’s Transcribe screen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-two">
+        <div class="cs-prose reveal">
+          <p class="eyebrow">MY ROLE</p>
+          <h2>Embedded systems and the mobile app.</h2>
+          <p>I worked on the ESP32 side of the glove and on the companion mobile app, the two pieces that connect gestures to what the user hears and reads.</p>
+          <!-- Add 2 to 4 specifics here, for example: which sensor readings you handled, how the app talks to the backend, one bug you fixed, one thing you'd improve. -->
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">TECH STACK</p>
+          <ul class="cs-stack">
+            <li>ESP32</li><li>C++</li><li>React Native (Expo)</li><li>Node.js</li><li>Express.js</li><li>JavaScript</li><li>Python</li><li>REST API</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-next container">
+      <h2>Want to know more about SIGNLINE?</h2>
+      <div class="hero-actions">
+        <a class="button button-dark" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        <a class="button button-light" href="index.html#projects">See other projects <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cert-viewer" id="fig-viewer" aria-label="Image preview">
+    <form method="dialog"><button class="cert-viewer-close" aria-label="Close preview">✕</button></form>
+    <img id="fig-viewer-img" src="" alt="">
+    <p id="fig-viewer-title"></p>
+  </dialog>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html#home"><span class="brand-mark">JK</span><span>Jhon Kyle Araneta</span></a><span>© <span id="year"></span> Jhon Kyle Araneta</span><a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top ↑</a></div></footer>
+
+  <script>
+    (function () {
+      var dlg = document.getElementById('fig-viewer');
+      var img = document.getElementById('fig-viewer-img');
+      var title = document.getElementById('fig-viewer-title');
+      if (!dlg || !dlg.showModal) return;
+      document.querySelectorAll('.fig-open').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.dataset.full;
+          img.alt = btn.dataset.title;
+          title.textContent = btn.dataset.title;
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
+</body>
+</html>
