@@ -12,15 +12,12 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ===== Headshot card + certifications ===== */
-
-/* Hero headshot card */
 .hero-card--photo{min-height:0;justify-content:flex-start;gap:14px;padding:20px}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:55% 30%;border-radius:7px;background:#1f2933}
 .hero-card--photo .card-name{font-size:22px;letter-spacing:-.04em}
 .hero-card--photo .card-role{font-size:12px;margin-top:4px}
 .hero-card--photo .card-rule{margin:6px 0 2px}
 
-/* Certifications */
 .certs{padding-top:0}
 .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:43px}
 .cert-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
@@ -34,7 +31,6 @@
 .cert-verify{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
 .cert-verify:hover{color:var(--blue-dark)}
 
-/* Full-size certificate viewer */
 .cert-viewer{border:0;padding:16px;background:transparent;max-width:min(1100px,94vw);max-height:94vh;overflow:visible}
 .cert-viewer::backdrop{background:rgba(15,23,32,.82)}
 .cert-viewer img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:8px;background:#fff}
@@ -42,8 +38,6 @@
 .cert-viewer-close{position:absolute;top:0;right:0;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:15px;cursor:pointer}
 
 @media(max-width:850px){.cert-grid{grid-template-columns:1fr}}
-
-/* Mobile: keep the photo card a sensible size and centered */
 @media(max-width:650px){
   .hero{padding-top:48px;padding-bottom:64px}
   .hero-card--photo{padding:14px;width:100%;max-width:380px;margin-inline:auto}
@@ -51,110 +45,215 @@
 }
 
 /* ===== enhancements: accent, dark mode, dot grid, theme toggle, form status ===== */
+:root{--blue:#0d9488;--blue-dark:#0f766e;--x-dot:#cbd5e1}
+body{overflow-x:clip}
 
-/* ---------- Accent ---------- */
-:root {
-  --blue: #0d9488;
-  --blue-dark: #0f766e;
-  --x-dot: #cbd5e1;
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e8edf2;--muted:#94a3b8;--line:#1e293b;--paper:#0b1220;--soft:#0f172a;
+  --blue:#2dd4bf;--blue-dark:#5eead4;--x-dot:#243049;
 }
-body { overflow-x: clip; }
-
-/* ---------- Dark mode ---------- */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #e8edf2;
-  --muted: #94a3b8;
-  --line: #1e293b;
-  --paper: #0b1220;
-  --soft: #0f172a;
-  --blue: #2dd4bf;
-  --blue-dark: #5eead4;
-  --x-dot: #243049;
-}
-html[data-theme="dark"] .site-header { background: rgba(11,18,32,.88); border-bottom-color: #1e293b; }
-html[data-theme="dark"] .nav-links { color: #94a3b8; }
-html[data-theme="dark"] .contact-section { background: #0f172a; }
-html[data-theme="dark"] .hero-card { background: #111a2e; border-color: #1e293b; }
+html[data-theme="dark"] .site-header{background:rgba(11,18,32,.88);border-bottom-color:#1e293b}
+html[data-theme="dark"] .nav-links{color:#94a3b8}
+html[data-theme="dark"] .contact-section{background:#0f172a}
+html[data-theme="dark"] .hero-card{background:#111a2e;border-color:#1e293b}
 html[data-theme="dark"] .card-topline,
-html[data-theme="dark"] .card-bottom { color: #7f8ea3; }
-html[data-theme="dark"] .card-rule { background: #1e293b; }
-html[data-theme="dark"] .muted-text { color: #64748b; }
-html[data-theme="dark"] .skill-card:hover { border-color: #334155; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+html[data-theme="dark"] .card-bottom{color:#7f8ea3}
+html[data-theme="dark"] .card-rule{background:#1e293b}
+html[data-theme="dark"] .muted-text{color:#64748b}
+html[data-theme="dark"] .skill-card:hover{border-color:#334155;box-shadow:0 12px 28px rgba(0,0,0,.35)}
 html[data-theme="dark"] .project-list,
-html[data-theme="dark"] .project-card { border-color: #1e293b; }
+html[data-theme="dark"] .project-card{border-color:#1e293b}
 html[data-theme="dark"] .project-meta,
-html[data-theme="dark"] .project-footer { color: #7f8ea3; }
+html[data-theme="dark"] .project-footer{color:#7f8ea3}
 html[data-theme="dark"] .projects-note,
-html[data-theme="dark"] .form-note { color: #64748b; }
+html[data-theme="dark"] .form-note{color:#64748b}
 html[data-theme="dark"] .button-light,
 html[data-theme="dark"] .contact-form,
-html[data-theme="dark"] .cert-card { background: #111a2e; }
-html[data-theme="dark"] .cert-open { background: #fff; border-bottom-color: #1e293b; }
+html[data-theme="dark"] .cert-card{background:#111a2e}
+html[data-theme="dark"] .cert-open{background:#fff;border-bottom-color:#1e293b}
 html[data-theme="dark"] .contact-form input,
-html[data-theme="dark"] .contact-form textarea { background: #0b1220; border-color: #1e293b; }
-html[data-theme="dark"] .button-light:hover { border-color: #475569; }
-html[data-theme="dark"] .status-dot { box-shadow: 0 0 0 4px rgba(76,155,121,.2); }
+html[data-theme="dark"] .contact-form textarea{background:#0b1220;border-color:#1e293b}
+html[data-theme="dark"] .button-light:hover{border-color:#475569}
+html[data-theme="dark"] .status-dot{box-shadow:0 0 0 4px rgba(76,155,121,.2)}
 html[data-theme="dark"] .brand-mark,
-html[data-theme="dark"] .button-dark { color: #0b1220; }
-html[data-theme="dark"] .menu-toggle span { background: var(--ink); }
-@media (max-width: 650px) {
-  html[data-theme="dark"] .nav-links { background: #0b1220; border-bottom-color: #1e293b; }
+html[data-theme="dark"] .button-dark{color:#0b1220}
+html[data-theme="dark"] .menu-toggle span{background:var(--ink)}
+@media(max-width:650px){
+  html[data-theme="dark"] .nav-links{background:#0b1220;border-bottom-color:#1e293b}
 }
 
-/* ---------- Blueprint dot grid behind the hero ---------- */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -1;
-  background-image: radial-gradient(var(--x-dot) 1.2px, transparent 1.2px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 30%, transparent 100%);
-          mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 30%, transparent 100%);
-  pointer-events: none;
+/* Blueprint dot grid behind the hero (light mode) */
+.hero{position:relative;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;
+  background-image:radial-gradient(var(--x-dot) 1.2px,transparent 1.2px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 30%,transparent 100%);
+  pointer-events:none;
 }
 
-/* ---------- Project media ---------- */
-.project-media { margin: 0 0 25px; }
-.project-media img,
-.project-media video {
-  display: block;
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--soft);
+/* Project media */
+.project-media{margin:0 0 25px}
+.project-media img,.project-media video{
+  display:block;width:100%;max-height:420px;object-fit:cover;
+  border:1px solid var(--line);border-radius:8px;background:var(--soft);
 }
-.project-media figcaption { margin-top: 8px; font-size: 11px; color: var(--muted); }
+.project-media figcaption{margin-top:8px;font-size:11px;color:var(--muted)}
 
-/* ---------- Theme toggle ---------- */
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 36px; height: 36px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color .2s;
+/* Theme toggle */
+.theme-toggle{
+  display:inline-grid;place-items:center;width:36px;height:36px;padding:0;
+  border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);
+  font-size:15px;line-height:1;cursor:pointer;transition:border-color .2s;
 }
-.theme-toggle:hover { border-color: var(--blue); }
-.theme-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-@media (max-width: 650px) { .theme-toggle { align-self: flex-start; } }
+.theme-toggle:hover{border-color:var(--blue)}
+.theme-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:650px){.theme-toggle{align-self:flex-start}}
 
-/* ---------- Contact form status ---------- */
-.form-note[data-state="ok"]    { color: #15803d; }
-.form-note[data-state="error"] { color: #b91c1c; }
-html[data-theme="dark"] .form-note[data-state="ok"]    { color: #4ade80; }
-html[data-theme="dark"] .form-note[data-state="error"] { color: #f87171; }
-.contact-form button[disabled] { opacity: .6; cursor: progress; }
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* Contact form status */
+.form-note[data-state="ok"]{color:#15803d}
+.form-note[data-state="error"]{color:#b91c1c}
+html[data-theme="dark"] .form-note[data-state="ok"]{color:#4ade80}
+html[data-theme="dark"] .form-note[data-state="error"]{color:#f87171}
+.contact-form button[disabled]{opacity:.6;cursor:progress}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== Scroll-driven world: sunrise -> ice shards -> night sky (dark mode only) ===== */
+.world{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0b1220}
+html[data-theme="dark"] .world{display:block}
+html[data-theme="dark"] .hero::before{display:none}
+
+.biome{position:absolute;inset:0}
+.biome-a{opacity:var(--oa,1)}
+.biome-b{opacity:var(--ob,0)}
+.biome-c{opacity:var(--oc,0)}
+.wl{position:absolute;left:-6%;width:112%;bottom:0;background-size:100% 100%;background-repeat:no-repeat;transform-origin:50% 100%;will-change:transform}
+.fill{position:absolute;inset:0}
+
+/* ---------- Biome A: sunrise ---------- */
+.a-sky{background:linear-gradient(to top,#ffc27a 0%,#ff9a72 14%,#e0708f 30%,#8a55a6 52%,#33427f 78%,#161d4a 100%)}
+.a-sun{
+  position:absolute;left:50%;bottom:30%;width:320px;height:320px;margin:0 0 -160px -160px;border-radius:50%;
+  background:radial-gradient(circle,#fffbe8 0,#ffe5a0 22%,#ffb54d 42%,rgba(255,140,80,.35) 60%,transparent 72%);
+  transform:translateY(calc(var(--la,0) * -22vh)) scale(calc(1 + var(--la,0) * .15));
+  animation:sun-pulse 6s ease-in-out infinite alternate;
+}
+@keyframes sun-pulse{from{opacity:.88}to{opacity:1}}
+.a-cloud{position:absolute;height:60px;border-radius:50%;background:rgba(255,205,195,.4);filter:blur(16px);animation:world-drift 50s ease-in-out infinite alternate}
+.a-cloud.c1{left:-10%;top:30%;width:45%}
+.a-cloud.c2{left:45%;top:20%;width:50%;animation-duration:65s;animation-direction:alternate-reverse}
+.a-cloud.c3{left:15%;top:46%;width:40%;animation-duration:58s}
+.a-far{height:52%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%237d5aa0' d='M0 400V250L110 190L230 240L370 140L500 230L630 180L760 250L900 160L1050 240L1190 190L1320 235L1440 200V400Z'/%3E%3C/svg%3E");
+  transform:translateY(calc(var(--la,0) * 12%)) scale(calc(1 + var(--la,0) * .3))}
+.a-mid{height:44%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%23513f85' d='M0 400V300L140 230L260 290L420 200L560 280L700 215L860 290L1010 220L1150 285L1300 240L1440 290V400Z'/%3E%3C/svg%3E");
+  transform:translateY(calc(var(--la,0) * 22%)) scale(calc(1 + var(--la,0) * .7))}
+.a-near{height:36%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%23221d4d' d='M0 400V330L160 290L300 330L520 250L640 300L720 120L800 300L930 260L1080 320L1240 280L1440 330V400Z'/%3E%3C/svg%3E");
+  transform:translateY(calc(var(--la,0) * 40%)) scale(calc(1 + var(--la,0) * 1.3))}
+
+/* ---------- Biome B: ice shards ---------- */
+.b-sky{background:linear-gradient(to top,#b4f0ff 0%,#62b8de 24%,#2f7ab2 52%,#183f7a 80%,#0c2250 100%)}
+.b-aurora{
+  position:absolute;left:-10%;top:4%;width:120%;height:42%;
+  background:linear-gradient(100deg,transparent 4%,rgba(80,255,200,.4) 26%,rgba(120,180,255,.34) 50%,rgba(190,110,255,.34) 74%,transparent 96%);
+  filter:blur(34px);animation:aurora 14s ease-in-out infinite alternate;
+}
+@keyframes aurora{from{transform:translateX(-5%) skewX(-8deg);opacity:.55}to{transform:translateX(5%) skewX(8deg);opacity:1}}
+.b-far{height:50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%23467fa6' d='M0 400V260L90 150L150 250L260 90L340 240L450 170L540 260L660 60L760 250L880 180L980 270L1100 110L1200 250L1320 160L1440 240V400Z'/%3E%3Cg fill='%23a6e0f2' opacity='.38'%3E%3Cpolygon points='260,90 340,240 290,240'/%3E%3Cpolygon points='660,60 760,250 700,250'/%3E%3Cpolygon points='1100,110 1200,250 1150,250'/%3E%3Cpolygon points='90,150 150,250 110,250'/%3E%3C/g%3E%3C/svg%3E");
+  transform:translateY(calc((1 - var(--lb,0)) * 24%)) scale(calc(.92 + var(--lb,0) * .45))}
+.b-mid{height:42%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%23295a82' d='M0 400V280L80 200L170 300L270 120L370 290L520 230L640 310L780 90L880 280L1010 200L1120 300L1230 140L1330 270L1440 210V400Z'/%3E%3Cg fill='%2395d4ec' opacity='.4'%3E%3Cpolygon points='270,120 370,290 310,290'/%3E%3Cpolygon points='780,90 880,280 820,280'/%3E%3Cpolygon points='1230,140 1330,270 1275,270'/%3E%3C/g%3E%3C/svg%3E");
+  transform:translateY(calc((1 - var(--lb,0)) * 40%)) scale(calc(.92 + var(--lb,0) * .85))}
+.b-near{height:46%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath fill='%23123049' d='M0 400V220L70 60L140 230L230 120L320 300L450 330L600 360L760 350L900 330L1040 290L1120 130L1200 20L1290 220L1360 100L1440 240V400Z'/%3E%3Cg fill='%235fb8d8' opacity='.4'%3E%3Cpolygon points='70,60 140,230 100,230'/%3E%3Cpolygon points='1200,20 1290,220 1235,220'/%3E%3Cpolygon points='1120,130 1180,230 1140,230'/%3E%3C/g%3E%3C/svg%3E");
+  transform:translateY(calc((1 - var(--lb,0)) * 60%)) scale(calc(.92 + var(--lb,0) * 1.35))}
+.b-frost{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,rgba(200,240,255,.28),transparent)}
+
+/* ---------- Biome C: night sky ---------- */
+.c-sky{background:linear-gradient(to top,#6a46b0 0%,#33287c 26%,#15174c 58%,#080a28 100%)}
+.c-moon{
+  position:absolute;top:13%;right:32%;width:120px;height:120px;border-radius:50%;
+  box-shadow:-30px 12px 0 0 #fff6d2;filter:drop-shadow(0 0 26px rgba(255,245,200,.8));
+  transform:translateY(calc(var(--lc,0) * -8vh)) scale(calc(1 + var(--lc,0) * .25));
+}
+.c-far{height:46%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cg fill='%231d1a5c'%3E%3Cpath d='M0 400V280L200 230L420 270L640 210L860 260L1100 220L1300 260L1440 240V400Z'/%3E%3Cpath d='M820 262V210H836V182L848 160L860 182V210H900V150H914L930 118L946 150H960V210H1000V190L1011 168L1022 190V262Z'/%3E%3C/g%3E%3C/svg%3E");
+  transform:scale(calc(1 + var(--lc,0) * .2))}
+.c-near{height:34%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cg fill='%2305040f'%3E%3Cpath d='M0 400V300L180 250L400 310L640 260L900 320L1160 270L1440 320V400Z'/%3E%3Cpolygon points='60,320 100,120 140,320'/%3E%3Cpolygon points='150,330 200,70 250,330'/%3E%3Cpolygon points='1250,330 1310,90 1370,330'/%3E%3Cpolygon points='1340,320 1390,140 1440,320'/%3E%3C/g%3E%3C/svg%3E");
+  transform:scale(calc(1 + var(--lc,0) * 1.2))}
+
+/* ---------- Particles ---------- */
+.mote,.snow,.sprite,.star{position:absolute;border-radius:50%;opacity:0;width:var(--s,3px);height:var(--s,3px)}
+.mote{bottom:-10px;background:#ffe3a0;box-shadow:0 0 8px 2px rgba(255,200,110,.7);animation:mote-rise var(--d,10s) linear var(--delay,0s) infinite}
+@keyframes mote-rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}100%{transform:translate(var(--x,30px),-70vh);opacity:0}}
+.snow{top:-10px;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.7);animation:snow-fall var(--d,12s) linear var(--delay,0s) infinite}
+@keyframes snow-fall{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--x,30px),110vh);opacity:0}}
+.sprite{border-radius:2px;background:#bff3ff;box-shadow:0 0 10px 3px rgba(150,235,255,.7);animation:sprite-float var(--d,9s) ease-in-out var(--delay,0s) infinite}
+@keyframes sprite-float{0%,100%{opacity:0;transform:translate(0,0) rotate(45deg)}50%{opacity:1;transform:translate(var(--x,20px),var(--y,-40px)) rotate(225deg)}}
+.star{background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.6);animation:twinkle var(--d,4s) ease-in-out var(--delay,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:1}}
+.shoot{position:absolute;width:110px;height:2px;border-radius:2px;opacity:0;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-28deg);animation:shoot 11s linear var(--delay,0s) infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-28deg)}2%{opacity:1}9%{opacity:0;transform:translate(-340px,190px) rotate(-28deg)}100%{opacity:0}}
+
+/* ---------- Mythical creatures ---------- */
+.creature{position:absolute;pointer-events:none}
+.creature svg{display:block;width:100%;height:auto;overflow:visible}
+.dragon{top:17%;left:0;width:260px;color:#1c1236;opacity:.95;animation:fly-across 48s linear infinite}
+.dragon.far{top:30%;width:120px;opacity:.55;animation-duration:70s;animation-delay:-30s}
+@keyframes fly-across{0%{transform:translate(-30vw,0)}25%{transform:translate(20vw,-3vh)}50%{transform:translate(55vw,2vh)}100%{transform:translate(125vw,-2vh)}}
+.dragon .wing{transform-box:view-box;transform-origin:104px 62px;animation:flap .85s ease-in-out infinite alternate}
+.dragon .wing.back{animation-delay:-.12s;opacity:.7}
+@keyframes flap{from{transform:rotate(-12deg) scaleY(1)}to{transform:rotate(22deg) scaleY(.75)}}
+.bird{position:absolute;width:20px;height:8px;color:#2a1b45;opacity:.75;animation:fly-across var(--d,40s) linear var(--delay,0s) infinite}
+.bird svg{width:100%;height:auto;animation:bird-flap .6s ease-in-out infinite alternate}
+@keyframes bird-flap{to{transform:scaleY(.4)}}
+
+.whale{top:20%;left:0;width:300px;color:#8fe3f5;opacity:.85;filter:drop-shadow(0 0 16px rgba(120,230,255,.6));animation:whale-glide 85s linear infinite}
+.whale.calf{top:34%;width:140px;opacity:.6;animation-duration:110s;animation-delay:-50s}
+@keyframes whale-glide{0%{transform:translate(-40vw,0)}50%{transform:translate(50vw,-4vh)}100%{transform:translate(130vw,2vh)}}
+.whale svg{animation:whale-bob 6s ease-in-out infinite alternate}
+@keyframes whale-bob{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(10px) rotate(1.5deg)}}
+.whale .tail{transform-box:view-box;transform-origin:34px 70px;animation:tail 3.2s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+
+.phoenix{top:9%;right:6%;width:290px;opacity:1;filter:drop-shadow(0 0 10px rgba(170,200,255,.7));animation:phoenix-drift 12s ease-in-out infinite alternate}
+@keyframes phoenix-drift{to{transform:translateY(16px)}}
+.phoenix line{stroke:rgba(200,225,255,.9);stroke-width:1.8;stroke-linecap:round}
+.phoenix circle{fill:#fff;r:3.6;animation:twinkle 3.5s ease-in-out infinite}
+.phoenix circle:nth-child(odd){animation-delay:-1.4s}
+
+/* Darkening overlay (--sh is set by script.js as you scroll) */
+.world-shade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at center,rgba(6,10,20,.15) 40%,rgba(2,5,12,.42) 100%),
+    rgba(6,10,20,var(--sh,.12));
+}
+html[data-theme="dark"] h1{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+
+@media(max-width:650px){
+  .a-sun{width:210px;height:210px;margin:0 0 -105px -105px}
+  .c-moon{width:80px;height:80px;box-shadow:-20px 8px 0 0 #f6f0cf;right:14%}
+  .dragon{width:150px}.dragon.far{width:80px}
+  .whale{width:200px}.whale.calf{width:100px}
+  .phoenix{width:160px;right:2%;top:8%}
+}
+@media(prefers-reduced-motion:reduce){
+  .a-sun,.a-cloud,.b-aurora,.mote,.snow,.sprite,.star,.shoot,.creature,.bird,.bird svg,.whale svg,.whale .tail,.dragon .wing,.phoenix,.phoenix circle{animation:none}
+  .mote,.snow,.sprite,.shoot,.bird{display:none}
+  .dragon{transform:translate(35vw,0)}.dragon.far{display:none}
+  .whale{transform:translate(30vw,0)}.whale.calf{display:none}
+}
+
+/* ===== Seamless sections over the world (dark mode) ===== */
+html[data-theme="dark"] .section-muted,
+html[data-theme="dark"] .contact-section,
+html[data-theme="dark"] main>section:not(.hero):not(.section-muted):not(.contact-section){
+  background:transparent;
+}
+html[data-theme="dark"] .footer{background:rgba(6,10,20,.55);backdrop-filter:blur(10px)}
+
+/* Glass panels so text stays readable over the scene */
+html[data-theme="dark"] .skill-card{background:rgba(15,23,42,.6);backdrop-filter:blur(8px)}
+html[data-theme="dark"] .achievement-strip{background:rgba(15,23,42,.72);backdrop-filter:blur(8px)}
+html[data-theme="dark"] .contact-form{background:rgba(17,26,46,.82);backdrop-filter:blur(8px)}
+
+/* Show the whole project photo */
+.project-media img{object-fit:contain;max-height:560px;background:#fff}
