@@ -257,3 +257,27 @@ html[data-theme="dark"] .contact-form{background:rgba(17,26,46,.82);backdrop-fil
 
 /* Show the whole project photo */
 .project-media img{object-fit:contain;max-height:560px;background:#fff}
+
+/* ===== Readability: Projects section over the ice biome ===== */
+html[data-theme="dark"] .project-list{
+  background:rgba(8,14,30,.20);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:14px;
+  padding:6px 30px;
+  margin-top:36px;
+}
+html[data-theme="dark"] .project-card:last-child{border-bottom:0}
+html[data-theme="dark"] .project-description{color:#c3cedc}
+html[data-theme="dark"] .project-subtitle{color:#b4c1d1}
+html[data-theme="dark"] .project-meta,
+html[data-theme="dark"] .project-footer{color:#a9b8cb}
+html[data-theme="dark"] .project-footer a,
+html[data-theme="dark"] .role-tag{color:#5eead4}
+html[data-theme="dark"] .projects-note{color:#9fb0c4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+html[data-theme="dark"] #projects .section-heading{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+
+@media(max-width:650px){
+  html[data-theme="dark"] .project-list{padding:2px 16px}
+}
