@@ -11,11 +11,11 @@
 @media(max-width:650px){.container{width:min(var(--max),calc(100% - 36px))}.nav{height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;left:0;right:0;top:66px;padding:20px 24px 24px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-cta{align-self:flex-start}.section{padding-block:76px}.hero{grid-template-columns:1fr;padding-top:75px;gap:45px;min-height:0}.hero-card{min-height:330px}.hero-lede{font-size:15px}.hero-socials{gap:18px}.split,.contact-layout{grid-template-columns:1fr;gap:28px}.section-heading h2{font-size:36px}.skills-grid{grid-template-columns:1fr}.skill-card{min-height:0}.project-meta{font-size:8px}.project-content{grid-template-columns:1fr;gap:12px;margin:18px 0}.project-content h3{font-size:22px}.project-footer{align-items:flex-start;flex-direction:column;gap:10px}.timeline-item{grid-template-columns:1fr;gap:5px}.achievement-strip{grid-template-columns:1fr;gap:15px}.contact-form{padding:22px}.footer-inner{flex-wrap:wrap;gap:15px}.footer-inner>span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ===== Added: headshot card + certifications (paste at the very bottom of style.css) ===== */
+/* ===== Headshot card + certifications ===== */
 
 /* Hero headshot card */
 .hero-card--photo{min-height:0;justify-content:flex-start;gap:14px;padding:20px}
-.hero-photo{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:60% 25%;border-radius:7px;background:#1f2933}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:55% 30%;border-radius:7px;background:#1f2933}
 .hero-card--photo .card-name{font-size:22px;letter-spacing:-.04em}
 .hero-card--photo .card-role{font-size:12px;margin-top:4px}
 .hero-card--photo .card-rule{margin:6px 0 2px}
@@ -42,21 +42,25 @@
 .cert-viewer-close{position:absolute;top:0;right:0;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:15px;cursor:pointer}
 
 @media(max-width:850px){.cert-grid{grid-template-columns:1fr}}
-@media(max-width:650px){.hero-card--photo{padding:16px}.hero-photo{aspect-ratio:1/1}}
 
-/* enhancements.css — load AFTER style.css
-   Adds: accent swap, dot-grid hero, project media, theme toggle, dark mode, form status.
-   Dark mode works by overriding your own variables (--ink, --muted, --line, --paper, --soft, --blue). */
+/* Mobile: keep the photo card a sensible size and centered */
+@media(max-width:650px){
+  .hero{padding-top:48px;padding-bottom:64px}
+  .hero-card--photo{padding:14px;width:100%;max-width:380px;margin-inline:auto}
+  .hero-photo{aspect-ratio:1/1;object-position:55% 30%}
+}
 
-/* ---------- Accent (edit these two to restyle everything) ---------- */
+/* ===== enhancements: accent, dark mode, dot grid, theme toggle, form status ===== */
+
+/* ---------- Accent ---------- */
 :root {
-  --blue: #0d9488;        /* teal. Try #4f46e5 (indigo) or #d97706 (amber) */
+  --blue: #0d9488;
   --blue-dark: #0f766e;
   --x-dot: #cbd5e1;
 }
 body { overflow-x: clip; }
 
-/* ---------- Dark mode: swap your variables ---------- */
+/* ---------- Dark mode ---------- */
 html[data-theme="dark"] {
   color-scheme: dark;
   --ink: #e8edf2;
@@ -68,7 +72,6 @@ html[data-theme="dark"] {
   --blue-dark: #5eead4;
   --x-dot: #243049;
 }
-/* Colors in style.css that are hardcoded rather than variables */
 html[data-theme="dark"] .site-header { background: rgba(11,18,32,.88); border-bottom-color: #1e293b; }
 html[data-theme="dark"] .nav-links { color: #94a3b8; }
 html[data-theme="dark"] .contact-section { background: #0f172a; }
@@ -87,12 +90,11 @@ html[data-theme="dark"] .form-note { color: #64748b; }
 html[data-theme="dark"] .button-light,
 html[data-theme="dark"] .contact-form,
 html[data-theme="dark"] .cert-card { background: #111a2e; }
-html[data-theme="dark"] .cert-open { background: #fff; border-bottom-color: #1e293b; } /* certificates are white documents */
+html[data-theme="dark"] .cert-open { background: #fff; border-bottom-color: #1e293b; }
 html[data-theme="dark"] .contact-form input,
 html[data-theme="dark"] .contact-form textarea { background: #0b1220; border-color: #1e293b; }
 html[data-theme="dark"] .button-light:hover { border-color: #475569; }
 html[data-theme="dark"] .status-dot { box-shadow: 0 0 0 4px rgba(76,155,121,.2); }
-/* Elements that used white text on an --ink background */
 html[data-theme="dark"] .brand-mark,
 html[data-theme="dark"] .button-dark { color: #0b1220; }
 html[data-theme="dark"] .menu-toggle span { background: var(--ink); }
@@ -116,7 +118,7 @@ html[data-theme="dark"] .menu-toggle span { background: var(--ink); }
   pointer-events: none;
 }
 
-/* ---------- Project media (photo, GIF, or video) ---------- */
+/* ---------- Project media ---------- */
 .project-media { margin: 0 0 25px; }
 .project-media img,
 .project-media video {
